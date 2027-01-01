@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=IELTS Prep
+Comment=IELTS practice on your own computer
+Exec=ielts-prep
+Icon=ielts-prep
+Terminal=false
+Categories=Education;
+StartupWMClass=ielts-prep

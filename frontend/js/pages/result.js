@@ -1,0 +1,223 @@
+// Results + review page for a submitted listening/reading attempt.
+import { api } from '../api.js';
+import { h, esc, icon, store, fmtBand, fmtDuration, fmtDate, qtypeLabel, emptyState, parseMaybeJSON } from '../ui.js';
+import { renderGroup, partQuestionNumbers } from '../components/questions.js';
+import { analysisPanel } from '../components/analysis.js';
+import { mistakesByQuestion, questionNote } from '../components/inline-fix.js';
+import { partReview } from '../components/answer-review.js';
+import { deleteButton } from '../components/delete.js';
+import { navigate, setTitle } from '../app.js';
+
+export function bandRing(band, size = 120, label = 'Band') {
+  const r = (size / 2) - 8, c = 2 * Math.PI * r;
+  const pct = band ? Math.max(0, Math.min(1, Number(band) / 9)) : 0;
+  return `<div class="band-ring" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--surface-3)" stroke-width="9"/>
+      ${pct > 0 ? `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"
+        stroke-dasharray="${c * pct} ${c}"/>` : ''}
+    </svg>
+    <div class="val"><b>${fmtBand(band)}</b><span>${esc(label)}</span></div></div>`;
+}
+
+// Band-only result imported from the learner's own records: there are no answers to review.
+function renderImported(root, attempt, testId) {
+  const type = attempt.type || 'reading';
+  const title = attempt.title || attempt.test_title || attempt.test?.title || testId;
+  setTitle(`Results — ${title}`);
+  const hero = h('div', { class: 'card result-hero' });
+  const manual = attempt.mode === 'manual';
+  hero.innerHTML = manual ? `${bandRing(attempt.band)}<div><p><b>Score you added</b>${attempt.raw_score != null ? ` — ${esc(attempt.raw_score)} of 40 correct` : ''} (${esc(fmtDate(attempt.finished_at))}).</p>
+      <p class="muted">The test was taken outside the app, so its answers are not shown here.</p></div>` : `${bandRing(attempt.band)}
+    <div>
+      <p><b>Imported result</b> — taken on or about the date shown (${esc(fmtDate(attempt.finished_at))}).</p>
+      <p class="muted">Only the band was recorded, so there are no individual answers to review or explain.
+        Retake the test here to review every question.</p>
+    </div>`;
+  root.replaceChildren(
+    h('div', { class: 'page-head' },
+      h('div', null,
+        h('div', { class: 'small muted' }, h('a', { href: `#/${type}` }, `← ${type === 'listening' ? 'Listening' : 'Reading'} library`)),
+        h('h1', null, title),
+        h('p', null, `${type === 'listening' ? 'Listening' : 'Reading'} · ${manual ? 'Added by you' : 'Imported'} · ${fmtDate(attempt.finished_at)}`)),
+      h('div', { class: 'page-actions' },
+        manual ? deleteResultButton({ ...attempt, id: attempt.id }, `#/${type}`) : h('a', { class: 'btn primary', href: `#/test/${encodeURIComponent(testId)}`, html: `${icon('refresh')} Retake` }))),
+    hero);
+}
+
+export async function render(root, params) {
+  const id = Number(params[0]);
+  const attempt = await api.get(`/api/attempts/${id}`);
+  if (attempt.status && attempt.status !== 'submitted') {
+    const inMock = attempt.mock_id ? `?mode=mock&mock=${attempt.mock_id}` : '';
+    root.replaceChildren(emptyState('This attempt is still in progress', inMock ? 'It is a section of a mock exam.' : '', 'clock',
+      `<a class="btn primary" href="#/test/${encodeURIComponent(attempt.test_id)}/${id}${inMock}">Resume test</a>`
+      + (attempt.mock_id ? ` <a class="btn" href="#/mock/${attempt.mock_id}">Open the mock exam</a>` : '')));
+    if (!attempt.mock_id) root.querySelector('.empty .btn')?.after(' ', deleteResultButton({ ...attempt, id }, `#/${attempt.type || 'reading'}`));
+    return;
+  }
+  const testId = attempt.test_id || attempt.test?.id;
+  if (attempt.mode === 'imported' || attempt.mode === 'manual') return renderImported(root, attempt, testId);
+  let test = null, testErr = null;
+  try { test = await api.get(`/api/tests/${encodeURIComponent(testId)}/review`); } catch (e) { testErr = e; }
+  const type = attempt.type || test?.type || 'reading';
+  const title = attempt.title || attempt.test_title || attempt.test?.title || test?.title || testId;
+  setTitle(`Results — ${title}`);
+
+  const details = Array.isArray(attempt.details) ? attempt.details : [];
+  const byNum = new Map(details.map((d) => [Number(d.number ?? d.question_number), normaliseDetail(d)]));
+  const raw = attempt.raw_score ?? details.filter((d) => d.is_correct).length;
+  const total = attempt.total ?? (details.length || 40);
+  const highlights = parseMaybeJSON(attempt.highlights_json, null) || attempt.highlights || {};
+
+  root.replaceChildren();
+  // ------------------------------------------------ header
+  const backHref = attempt.mock_id ? `#/mock/${attempt.mock_id}` : `#/${type}`;
+  root.append(h('div', { class: 'page-head' },
+    h('div', null,
+      h('div', { class: 'small muted' }, h('a', { href: backHref }, attempt.mock_id ? '← Mock exam' : `← ${type === 'listening' ? 'Listening' : 'Reading'} library`)),
+      h('h1', null, title),
+      h('p', null, `${type === 'listening' ? 'Listening' : 'Reading'} · ${attempt.mode === 'mock' ? 'Mock exam' : 'Practice'} · ${fmtDate(attempt.finished_at || attempt.started_at)}`)),
+    h('div', { class: 'page-actions' },
+      h('a', { class: 'btn ai-only', href: '#ai', onclick: (e) => { e.preventDefault(); document.getElementById('ai')?.scrollIntoView({ behavior: 'smooth' }); }, html: `${icon('sparkles')} Explain my mistakes with AI` }),
+      deleteResultButton(attempt, backHref),
+      h('a', { class: 'btn primary', href: `#/test/${encodeURIComponent(testId)}`, html: `${icon('refresh')} Retake` }))));
+
+  // ------------------------------------------------ summary
+  const parts = (test?.parts || []).slice().sort((a, b) => a.number - b.number);
+  const partStats = parts.map((p) => {
+    const nums = partQuestionNumbers(p);
+    return { p, n: nums.length, ok: nums.filter((n) => byNum.get(n)?.is_correct).length };
+  });
+  if (!partStats.length && details.length) {
+    const m = new Map();
+    for (const d of details) {
+      const k = d.part || 1;
+      if (!m.has(k)) m.set(k, { p: { number: k }, n: 0, ok: 0 });
+      m.get(k).n++; if (d.is_correct) m.get(k).ok++;
+    }
+    partStats.push(...[...m.values()].sort((a, b) => a.p.number - b.p.number));
+  }
+  const pct = total ? Math.round((raw / total) * 100) : 0;
+  const hero = h('div', { class: 'card result-hero' });
+  hero.innerHTML = `${bandRing(attempt.band)}
+    <div>
+      <div class="result-facts">
+        <div><b>${raw} / ${total}</b><span>Correct answers</span></div>
+        <div><b>${pct}%</b><span>Accuracy</span></div>
+        <div><b>${fmtDuration(attempt.duration_sec)}</b><span>Time taken</span></div>
+        <div><b>${total - raw}</b><span>Mistakes</span></div>
+      </div>
+      <div class="part-score" style="margin-top:16px">
+        ${partStats.map((s) => `<div class="ps"><div class="small muted">${type === 'reading' ? 'Passage' : 'Part'} ${s.p.number}</div><b>${s.ok}/${s.n}</b>
+          <div class="bar-track" style="margin-top:6px"><div class="bar-fill ${cls(s.ok / (s.n || 1))}" style="width:${(s.ok / (s.n || 1)) * 100}%"></div></div></div>`).join('')}
+      </div>
+    </div>`;
+
+  // accuracy by type
+  const typeMap = new Map();
+  for (const d of byNum.values()) {
+    const t = d.type || 'other';
+    if (!typeMap.has(t)) typeMap.set(t, { t, ok: 0, n: 0 });
+    typeMap.get(t).n++; if (d.is_correct) typeMap.get(t).ok++;
+  }
+  const types = [...typeMap.values()].sort((a, b) => a.ok / a.n - b.ok / b.n);
+  const typeCard = h('div', { class: 'card' },
+    h('div', { class: 'card-head' }, h('h3', null, 'Accuracy by question type')),
+    h('div', { class: 'card-body' }, ...(types.length ? types.map((x) => {
+      const r = x.ok / x.n;
+      return frag2(`<div class="qtype-row compact">
+        <span>${esc(qtypeLabel(x.t))}</span>
+        <div class="bar-track"><div class="bar-fill ${cls(r)}" style="width:${r * 100}%"></div></div>
+        <span class="num small">${x.ok}/${x.n}</span></div>`);
+    }) : [h('p', { class: 'muted' }, 'No details.')])));
+  root.append(h('div', { class: 'result-top' }, hero, typeCard));
+
+  // ------------------------------------------------ review
+  // AI notes go under each wrong question of the review (filled when an analysis is on screen).
+  let aiByQ = new Map();
+  const paintAi = () => root.querySelectorAll('[data-aiq]').forEach((slot) => {
+    const list = aiByQ.get(Number(slot.dataset.aiq));
+    slot.replaceChildren(...(list ? [questionNote(list)] : []));
+  });
+  root.append(h('h2', { style: { marginTop: '8px' } }, 'Answer review'));
+  if (!test) {
+    root.append(h('div', { class: 'error-box' }, `Could not load the test for review: ${testErr?.message || 'unknown error'}`));
+    root.append(detailsTable(details));
+  } else {
+    root.append(reviewView(test, type, byNum, highlights, paintAi, id));
+  }
+
+  // ------------------------------------------------ AI
+  const ai = analysisPanel({
+    target_type: 'attempt', target_id: id, title: 'Explain my mistakes with AI',
+    subtitle: 'Why each answer was wrong, what the evidence was, and what to practise next.',
+    buttonLabel: 'Explain my mistakes',
+    onResult: (j) => { aiByQ = mistakesByQuestion(j); paintAi(); },
+  });
+  ai.id = 'ai';
+  ai.style.marginTop = '26px';
+  root.append(ai);
+}
+
+function normaliseDetail(d) {
+  let c = d.correct_answers;
+  if (typeof c === 'string') c = parseMaybeJSON(c, [c]);
+  return { ...d, correct_answers: Array.isArray(c) ? c : (c ? [c] : []), is_correct: !!Number(d.is_correct) || d.is_correct === true, type: d.type || d.question_type };
+}
+
+function cls(r) { return r >= 0.75 ? 'high' : r >= 0.5 ? 'mid' : 'low'; }
+function frag2(s) { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstElementChild; }
+
+/** Delete (after confirmation), then go to `after`. */
+function deleteResultButton(attempt, after) {
+  const title = attempt.title || attempt.test_title || attempt.test?.title || attempt.test_id;
+  return deleteButton('attempt', { ...attempt, title }, () => navigate(after));
+}
+
+function reviewView(test, type, byNum, highlights, afterShow = () => {}, attemptId = 0) {
+  const parts = (test.parts || []).slice().sort((a, b) => a.number - b.number);
+  const wrap = h('div');
+  const tabs = h('div', { class: 'tabs', role: 'tablist' });
+  const content = h('div');
+  wrap.append(tabs, content);
+  const ctx = {
+    mode: 'review',
+    getAnswer: (n) => byNum.get(n)?.user_answer ?? '',
+    setAnswer: () => {},
+    detail: (n) => byNum.get(n),
+  };
+  let stopAudio = () => {};
+  const partKey = `review.part.${attemptId}`;   // reopen on the part the learner was looking at
+  const show = (i) => {
+    stopAudio();
+    store.set(partKey, i);
+    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    const part = parts[i];
+    const paper = () => h('div', null, ...(part.groups || []).map((g) => renderGroup(g, ctx)));
+    const r = partReview(part, byNum, {
+      type, highlights: highlights[part.number] || highlights[String(part.number)] || [], questionPaper: paper, onDraw: afterShow,
+    });
+    stopAudio = r.stop;
+    content.replaceChildren(r.el);
+  };
+  parts.forEach((p, i) => {
+    const nums = partQuestionNumbers(p);
+    const ok = nums.filter((n) => byNum.get(n)?.is_correct).length;
+    tabs.append(h('button', { type: 'button', role: 'tab', onclick: () => show(i) }, `${type === 'reading' ? 'Passage' : 'Part'} ${p.number} · ${ok}/${nums.length}`));
+  });
+  if (parts.length) show(Math.min(parts.length - 1, Math.max(0, Number(store.get(partKey, 0)) || 0)));
+  else content.append(emptyState('No parts in this test'));
+  return wrap;
+}
+
+function detailsTable(details) {
+  const t = h('div', { class: 'card table-wrap', style: { marginTop: '12px' } });
+  t.innerHTML = `<table class="table"><thead><tr><th>#</th><th>Type</th><th>Your answer</th><th>Correct</th><th></th></tr></thead><tbody>
+    ${details.map((d) => {
+      const n = normaliseDetail(d);
+      return `<tr><td>${esc(d.number)}</td><td>${esc(qtypeLabel(n.type))}</td><td>${esc(d.user_answer || '—')}</td><td>${esc(n.correct_answers.join(' / '))}</td>
+      <td>${n.is_correct ? '<span class="badge good">Correct</span>' : '<span class="badge bad">Wrong</span>'}</td></tr>`;
+    }).join('')}</tbody></table>`;
+  return t;
+}

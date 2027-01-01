@@ -1,0 +1,4 @@
+#!/bin/sh
+# stop a running copy before it is removed or replaced (the learner's files in ~/.local/share/ielts-prep stay)
+pkill -f /opt/ielts-prep/backend/run.py || true
+exit 0

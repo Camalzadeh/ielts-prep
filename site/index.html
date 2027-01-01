@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Prep: IELTS-ə öz kompüterində hazırlaş</title>
+<meta name="description" content="Listening, Reading, Writing, Speaking və tam mock imtahan bir proqramda. Pulsuz, qeydiyyatsız. Windows və Ubuntu.">
+<meta property="og:title" content="IELTS Prep">
+<meta property="og:description" content="IELTS-ə öz kompüterində hazırlaş. Pulsuz, qeydiyyatsız.">
+<meta property="og:image" content="https://camalzadeh.github.io/ielts-prep/img/dashboard.webp">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--bg:#f5f6f4;--card:#fff;--line:#dfe2dc;--ink:#17181a;--ink2:#4b4d52;--blue:#3056d3;--blue-d:#2546b8;--soft:#e9eefc;--on:#fff;--dot:#c9cfdf;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--card:#1b1c20;--line:#313339;--ink:#ecedef;--ink2:#b9bcc2;--blue:#7f9bf5;--blue-d:#9bb1f8;--soft:#232b45;--on:#0d1020;--dot:#3b4256;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 "Segoe UI Variable Text","Segoe UI",Ubuntu,Cantarell,system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+html[lang=az] [data-l=en],html[lang=en] [data-l=az]{display:none!important}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0}
+header img{width:36px;height:36px;border-radius:9px}
+header b{font-size:18px}
+header nav{margin-left:auto;display:flex;gap:20px;align-items:center}
+header nav a{text-decoration:none;color:var(--ink2);font-size:15.5px}
+header nav a:hover{color:var(--ink)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.lang button{font:600 14px/1 inherit;font-family:inherit;border:0;background:none;color:var(--ink2);padding:9px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.18;letter-spacing:-.018em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:20px;color:var(--ink2);max-width:40ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;align-items:center;padding:44px 0 72px}
+.hero img.shot{width:100%}
+.shot{display:block;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(20,24,40,.16);height:auto;max-width:100%}
+.get{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:650;text-decoration:none;font-size:17px;line-height:1.2}
+.btn:hover{border-color:var(--blue)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.btn.main:hover{background:var(--blue-d)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.small{font-size:15px;color:var(--ink2)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:14px 0 30px}
+.tabs button{font:600 16px/1 inherit;font-family:inherit;color:var(--ink2);background:none;border:0;border-radius:9px;padding:12px 20px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--on)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:18px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,360px);gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+ol.steps>li::before{content:counter(s);width:46px;height:46px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:20px;align-self:start}
+ol.steps p:last-child{margin:0}
+.pic{justify-self:end;width:100%;max-width:360px;font-family:"Segoe UI",Ubuntu,sans-serif;font-size:14px;line-height:1.4;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.ms{background:#0a63b4;color:#fff;padding:18px}
+.ms b{font-size:18px;font-weight:600;display:block;margin-bottom:8px}
+.ms u{display:inline-block;margin:6px 0 12px}
+.ms .r{display:flex;gap:8px;justify-content:flex-end}
+.ms .r span{border:2px solid #fff;padding:5px 14px}
+.ring{box-shadow:0 0 0 3px #ffd23f;border-radius:3px}
+.win{background:#fff;color:#1b1b1b}
+.win .bar{background:#eef0f4;padding:7px 12px;font-size:13px;color:#333}
+.win .in{padding:16px;display:flex;gap:12px;align-items:center}
+.win .in img{width:40px;height:40px;border-radius:9px}
+.win .ft{display:flex;justify-content:flex-end;gap:8px;padding:0 16px 14px}
+.win .ft span{border:1px solid #b9bec9;border-radius:5px;padding:4px 16px;background:#f7f8fa}
+.win .ft .go{background:#3056d3;color:#fff;border-color:#3056d3}
+.cmd{display:flex;gap:8px;align-items:stretch;margin:12px 0}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:#17181a;color:#e8eaf0;padding:13px 14px;border-radius:10px;font:14px/1.5 ui-monospace,Consolas,"Ubuntu Mono",monospace}
+.cmd button{font:600 15px/1 inherit;font-family:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 16px;cursor:pointer}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center;margin-top:44px}
+.feat.flip{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.feat.flip>div{order:2}
+.feat p{color:var(--ink2);max-width:46ch}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:28px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.parts li{padding:22px;border-left:1px solid var(--line)}
+.parts li:first-child{border-left:0}
+.parts p{font-size:15.5px;color:var(--ink2);margin:0}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:650;font-size:18px}
+details p{margin:10px 0 0;color:var(--ink2);max-width:70ch}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--ink2);font-size:15px}
+footer p{max-width:80ch}
+@media (max-width:860px){
+ .hero,.feat,.feat.flip{grid-template-columns:minmax(0,1fr);gap:28px}.feat.flip>div{order:0}
+ .hero{padding:22px 0 48px}section{padding:46px 0}
+ ol.steps>li{grid-template-columns:46px minmax(0,1fr);gap:16px;padding:18px}.pic{grid-column:1/-1;justify-self:start}
+ .parts{grid-template-columns:1fr 1fr}.parts li:nth-child(3){border-left:0}.parts li:nth-child(n+3){border-top:1px solid var(--line)}
+ header nav a{display:none}
+}
+@media (max-width:480px){.parts{grid-template-columns:1fr}.parts li{border-left:0;border-top:1px solid var(--line)}.parts li:first-child{border-top:0}.btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="img/icon.png" alt=""><b>IELTS Prep</b>
+  <nav>
+    <a href="#install"><span data-l="az">Quraşdırma</span><span data-l="en">How to install</span></a>
+    <a href="#features"><span data-l="az">Nə edir</span><span data-l="en">What it does</span></a>
+    <a href="#faq"><span data-l="az">Suallar</span><span data-l="en">Questions</span></a>
+    <span class="lang" role="group" aria-label="Dil / Language"><button type="button" data-set="az">AZ</button><button type="button" data-set="en">EN</button></span>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1><span data-l="az">IELTS-ə öz kompüterində hazırlaş</span><span data-l="en">Prepare for IELTS on your own computer</span></h1>
+    <p class="lead"><span data-l="az">Listening, Reading, Writing, Speaking və tam mock imtahan bir proqramda. Pulsuzdur, qeydiyyat yoxdur.</span><span data-l="en">Listening, Reading, Writing, Speaking and full mock exams in one app. Free, no sign-up.</span></p>
+    <div class="get" id="get">
+      <a class="btn main" data-os="win" href="https://github.com/Camalzadeh/ielts-prep/releases/latest/download/IELTS-Prep-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-l="az">Windows üçün yüklə</span><span data-l="en">Download for Windows</span></a>
+      <a class="btn" data-os="linux" href="https://github.com/Camalzadeh/ielts-prep/releases/latest/download/ielts-prep.deb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-l="az">Ubuntu üçün yüklə</span><span data-l="en">Download for Ubuntu</span></a>
+    </div>
+    <p class="small"><span data-l="az">Windows 10/11 və ya Ubuntu 22.04+ (64 bit). Fayl: Windows 86 MB, Ubuntu 128 MB.</span><span data-l="en">Windows 10/11 or Ubuntu 22.04+ (64-bit). File size: Windows 86 MB, Ubuntu 128 MB.</span></p>
+    <p class="small" id="phone" hidden><span data-l="az">Proqram telefonda işləmir. Bu səhifəni kompüterdə aç.</span><span data-l="en">The app does not run on phones. Open this page on a computer.</span></p>
+  </div>
+  <img class="shot" src="img/dashboard.webp" width="1440" height="900" alt="IELTS Prep: imtahana qalan günlər, hər bölmə üzrə bal və plan / days to the exam, band per skill and a plan">
+</div>
+
+<section id="install">
+  <h2><span data-l="az">Necə quraşdırılır</span><span data-l="en">How to install it</span></h2>
+  <p class="small"><span data-l="az">Kompüter biliyi lazım deyil. Sistemini seç və addımları izlə.</span><span data-l="en">No technical knowledge needed. Choose your system and follow the steps.</span></p>
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="t-win" aria-controls="p-win">Windows</button><button type="button" role="tab" id="t-linux" aria-controls="p-linux">Ubuntu</button></div>
+
+  <div id="p-win" role="tabpanel" aria-labelledby="t-win">
+  <ol class="steps">
+    <li><div><h3><span data-l="az">Faylı yüklə</span><span data-l="en">Download the file</span></h3>
+      <p data-l="az"><a href="https://github.com/Camalzadeh/ielts-prep/releases/latest/download/IELTS-Prep-Setup.exe">IELTS-Prep-Setup.exe</a> faylını yüklə. Brauzer “bu fayl çox yüklənmir” desə, faylın yanındakı üç nöqtəyə bas və <b>Keep</b> (Saxla) seç.</p>
+      <p data-l="en">Download <a href="https://github.com/Camalzadeh/ielts-prep/releases/latest/download/IELTS-Prep-Setup.exe">IELTS-Prep-Setup.exe</a>. If the browser says the file “isn't commonly downloaded”, click the three dots next to it and choose <b>Keep</b>.</p></div>
+      <div class="pic win" aria-hidden="true"><div class="bar">Downloads</div><div class="in"><img src="img/icon.png" alt=""><div><b>IELTS-Prep-Setup.exe</b><br>86 MB</div></div></div></li>
+    <li><div><h3><span data-l="az">Faylı aç</span><span data-l="en">Open it</span></h3>
+      <p data-l="az">Yüklənən faylı iki dəfə kliklə. Mavi pəncərə çıxsa, əvvəlcə <b>More info</b>, sonra <b>Run anyway</b> düyməsinə bas.</p>
+      <p data-l="en">Double-click the downloaded file. If a blue window appears, click <b>More info</b>, then <b>Run anyway</b>.</p>
+      <p class="small" data-l="az">Windows bu xəbərdarlığı pullu imza sertifikatı olmayan proqramlarda göstərir.</p>
+      <p class="small" data-l="en">Windows shows this for programs without a paid signing certificate.</p></div>
+      <div class="pic ms" aria-hidden="true"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u class="ring">More info</u><div class="r"><span class="ring">Run anyway</span><span>Don't run</span></div></div></li>
+    <li><div><h3><span data-l="az">Next, Install, Finish</span><span data-l="en">Next, Install, Finish</span></h3>
+      <p data-l="az">Heç nəyi dəyişmədən düymələri bas. Administrator parolu istəmir. Sonda proqram özü açılır (ilk dəfə bir dəqiqəyə qədər çəkə bilər), masaüstündə <b>IELTS Prep</b> ikonu qalır.</p>
+      <p data-l="en">Just press the buttons; nothing needs changing and no administrator password is asked. The app opens at the end (the first time can take up to a minute) and leaves an <b>IELTS Prep</b> icon on the desktop.</p></div>
+      <div class="pic win" aria-hidden="true"><div class="bar">Setup - IELTS Prep</div><div class="in"><img src="img/icon.png" alt=""><div>Open IELTS Prep now ☑</div></div><div class="ft"><span class="go">Finish</span></div></div></li>
+    <li><div><h3><span data-l="az">Adını yaz və başla</span><span data-l="en">Enter your name and start</span></h3>
+      <p data-l="az">İlk açılışda adını və hədəf balını yaz, <b>Start</b> bas. Vəssalam, hazırdır: əlavə heç nə quraşdırmaq lazım deyil.</p>
+      <p data-l="en">Enter your name and target band, then press <b>Start</b>. That is all: nothing else has to be installed.</p></div>
+      <div class="pic win" aria-hidden="true"><div class="bar">Welcome to IELTS Prep</div><div class="in"><div>Your name: <b>Alex</b><br>Band you want: <b>7</b></div></div><div class="ft"><span>Skip</span><span class="go">Start</span></div></div></li>
+  </ol></div>
+
+  <div id="p-linux" role="tabpanel" aria-labelledby="t-linux" hidden>
+  <ol class="steps">
+    <li><div><h3><span data-l="az">Faylı yüklə</span><span data-l="en">Download the file</span></h3>
+      <p data-l="az"><a href="https://github.com/Camalzadeh/ielts-prep/releases/latest/download/ielts-prep.deb">ielts-prep.deb</a> faylını yüklə.</p>
+      <p data-l="en">Download <a href="https://github.com/Camalzadeh/ielts-prep/releases/latest/download/ielts-prep.deb">ielts-prep.deb</a>.</p></div>
+      <div class="pic win" aria-hidden="true"><div class="bar">Downloads</div><div class="in"><img src="img/icon.png" alt=""><div><b>ielts-prep.deb</b><br>128 MB</div></div></div></li>
+    <li><div><h3><span data-l="az">İki dəfə kliklə və Install bas</span><span data-l="en">Double-click it and press Install</span></h3>
+      <p data-l="az">Fayl App Center-də açılır. <b>Install</b> bas və kompüterinin parolunu yaz. “Potentially unsafe” yazısı Ubuntu mağazasından kənar bütün proqramlarda çıxır.</p>
+      <p data-l="en">It opens in the App Center. Press <b>Install</b> and type your computer's password. Ubuntu shows “Potentially unsafe” for every program from outside its store.</p></div>
+      <div class="pic win" aria-hidden="true"><div class="bar">App Center</div><div class="in"><img src="img/icon.png" alt=""><div><b>ielts-prep</b><br>Local package</div></div><div class="ft"><span class="go">Install</span></div></div></li>
+    <li><div style="grid-column:2/-1"><h3><span data-l="az">Açılmadı? Bir sətir kifayətdir</span><span data-l="en">It didn't open? One line does it all</span></h3>
+      <p data-l="az">Terminalı aç (Ctrl+Alt+T), bu sətri yapışdır və Enter bas. Bu, həm yükləyir, həm quraşdırır.</p>
+      <p data-l="en">Open the Terminal (Ctrl+Alt+T), paste this line and press Enter. It downloads and installs the app.</p>
+      <div class="cmd"><code id="cmd">cd /tmp &amp;&amp; wget -O ielts-prep.deb https://github.com/Camalzadeh/ielts-prep/releases/latest/download/ielts-prep.deb &amp;&amp; sudo apt install -y ./ielts-prep.deb</code><button type="button" id="copy"><span data-l="az">Kopyala</span><span data-l="en">Copy</span></button></div></div></li>
+    <li><div style="grid-column:2/-1"><h3><span data-l="az">Proqramı aç</span><span data-l="en">Open the app</span></h3>
+      <p data-l="az">Proqramlar siyahısında <b>IELTS Prep</b> tap və aç. Adını yaz, <b>Start</b> bas. Ən rahat görünüş Chrome və ya Chromium ilədir, Firefox ilə də açılır.</p>
+      <p data-l="en">Find <b>IELTS Prep</b> in your applications and open it. Enter your name and press <b>Start</b>. Chrome or Chromium gives the best window; Firefox works too.</p></div></li>
+  </ol></div>
+</section>
+
+<section id="features">
+  <h2><span data-l="az">Dörd bölmə, bir yerdə</span><span data-l="en">All four parts in one place</span></h2>
+  <ul class="parts">
+    <li><h3>Listening</h3><p data-l="az">84 Cambridge testinin siyahısı. Testi engnovate.com-da pulsuz işlə, düz cavabların sayını yaz, balı proqram hesablasın.</p><p data-l="en">A list of 84 Cambridge tests. Take one free on engnovate.com, enter how many you got right and the app gives you the band.</p></li>
+    <li><h3>Reading</h3><p data-l="az">Eyni qayda ilə Reading testləri. Hansını işlədiyin və balının necə dəyişdiyi görünür.</p><p data-l="en">Reading tests work the same way. See which ones you have done and how your band changes.</p></li>
+    <li><h3>Writing</h3><p data-l="az">Real imtahan mövzuları, söz sayğacı, qaralama özü saxlanır.</p><p data-l="en">Real exam topics, a word counter and drafts that save themselves.</p></li>
+    <li><h3>Speaking</h3><p data-l="az">Səsini yaz, dinlə, danışığının mətnini oxu.</p><p data-l="en">Record yourself, listen back and read what you said.</p></li>
+  </ul>
+
+  <div class="feat"><div><h2><span data-l="az">Sakit məşq et və ya özünü imtahanda sına</span><span data-l="en">Practise calmly, or sit it like the exam</span></h2>
+    <p data-l="az"><b>Practice</b> rejimində vaxt limiti yoxdur, tələsmədən işləyirsən. <b>Exam</b> rejimində saat imtahandakı kimi işləyir. <b>Mock Exam</b> dörd bölməni ardıcıl verir və sonda ümumi balı çıxarır.</p>
+    <p data-l="en">In <b>Practice</b> there is no time limit, so take as long as you need. In <b>Exam</b> the clock runs as in the real test. <b>Mock Exam</b> gives you all four parts in a row and an overall band at the end.</p></div>
+    <img class="shot" loading="lazy" src="img/modes.webp" width="1440" height="900" alt="Practice / Exam"></div>
+
+  <div class="feat flip"><div><h2><span data-l="az">Writing və Speaking balını özün qoy</span><span data-l="en">Mark your own Writing and Speaking</span></h2>
+    <p data-l="az">Dörd meyarın hər birində sənə uyğun təsviri seç, proqram balı hesablasın. Müəllimin verdiyi balı bilirsənsə, birbaşa onu yaz. Bal statistikana və mock nəticənə düşür. Süni intellekt lazım deyil.</p>
+    <p data-l="en">Choose the description that fits for each of the four criteria and the app works out the band. If a teacher gave you a band, type it in. It counts in your progress and mock results. No AI needed.</p></div>
+    <img class="shot" loading="lazy" src="img/mark.webp" width="1440" height="900" alt="Mark my work"></div>
+  <p class="small" style="margin-top:22px"><span data-l="az">Şəkillərdəki ad və nəticələr nümunədir. Proqramın interfeysi ingiliscədir.</span><span data-l="en">The name and results in the pictures are examples. The app itself is in English.</span></p>
+</section>
+
+<section id="faq">
+  <h2><span data-l="az">Tez-tez verilən suallar</span><span data-l="en">Questions</span></h2>
+  <details><summary><span data-l="az">Pulludur?</span><span data-l="en">Does it cost anything?</span></summary><p data-l="az">Xeyr. Şəxsi hazırlıq üçün hamıya pulsuzdur. Satmaq olmaz.</p><p data-l="en">No. It is free for everyone's personal study. It may not be sold.</p></details>
+  <details><summary><span data-l="az">İnternet lazımdır?</span><span data-l="en">Do I need the internet?</span></summary><p data-l="az">Listening və Reading testləri engnovate.com saytında açıldığı üçün onlara lazımdır. Writing, Learn və statistika internetsiz işləyir. Speaking üçün internet yalnız bir dəfə, nitq tanıma modelini yükləməyə lazımdır.</p><p data-l="en">For Listening and Reading, yes: the tests open on engnovate.com. Writing, Learn and your progress work offline. Speaking needs it once, to download the speech recognition model.</p></details>
+  <details><summary><span data-l="az">Listening və Reading testləri niyə proqramın içində deyil?</span><span data-l="en">Why are the Listening and Reading tests not inside the app?</span></summary><p data-l="az">Onlar Cambridge-in müəllif hüquqlu testləridir, ona görə proqrama qoyulmayıb. Proqram hər testi engnovate.com-da açır. Cavabları görmək üçün sayt qeydiyyat istəyə bilər. Testi bitirəndən sonra <b>Add my score</b> bas və düz cavabların sayını yaz.</p><p data-l="en">They are copyrighted Cambridge tests, so they are not included. The app opens each one on engnovate.com, which may ask you to sign in to see the answers. When you finish, press <b>Add my score</b> and enter how many you got right.</p></details>
+  <details><summary><span data-l="az">Nəticələrim harada saxlanır?</span><span data-l="en">Where are my results kept?</span></summary><p data-l="az">Yalnız sənin kompüterində. Hesab yoxdur, esselərin və səs yazıların heç yerə göndərilmir. Tərcümə düyməsini işlətsən, seçdiyin mətn Google Translate-ə gedir; özün süni intellekt aləti qoşsan, yoxlatdığın iş həmin xidmətə göndərilir.</p><p data-l="en">Only on your computer. There is no account, and your essays and recordings are not sent anywhere. If you use the translate button, the text you selected goes to Google Translate; if you connect an AI tool yourself, the work you ask it to check goes to that service.</p></details>
+  <details><summary><span data-l="az">Speaking mətni niyə dərhal çıxmır?</span><span data-l="en">Why is my Speaking transcript not ready at once?</span></summary><p data-l="az">İlk səs yazısından sonra proqram nitq tanıma modelini yükləyir (təxminən 150 MB, sonra arxa fonda daha dəqiqi, təxminən 500 MB). Bu, bir dəfə olur. Sonra hər şey kompüterində işləyir.</p><p data-l="en">After your first recording the app downloads a speech recognition model (about 150 MB, then a more accurate one of about 500 MB in the background). This happens once; after that everything runs on your computer.</p></details>
+  <details><summary><span data-l="az">Necə yeniləyim?</span><span data-l="en">How do I update it?</span></summary><p data-l="az">Yeni faylı bu səhifədən yüklə və köhnənin üstünə quraşdır. Nəticələrin qalır.</p><p data-l="en">Download the new file from this page and install it over the old one. Your results stay.</p></details>
+  <details><summary><span data-l="az">Necə silim?</span><span data-l="en">How do I remove it?</span></summary><p data-l="az">Windows: Settings → Apps → IELTS Prep → Uninstall. Nəticələrini də silib-silməməyi soruşur. Ubuntu: terminalda <code>sudo apt remove ielts-prep</code>; nəticələrin <code>~/.local/share/ielts-prep</code> qovluğunda qalır.</p><p data-l="en">Windows: Settings → Apps → IELTS Prep → Uninstall. It asks whether to delete your results too. Ubuntu: <code>sudo apt remove ielts-prep</code> in the Terminal; your results stay in <code>~/.local/share/ielts-prep</code>.</p></details>
+  <details><summary><span data-l="az">Mac və ya telefon üçün var?</span><span data-l="en">Is there a Mac or phone version?</span></summary><p data-l="az">Hələlik yox. Yalnız Windows və Ubuntu.</p><p data-l="en">Not yet. Windows and Ubuntu only.</p></details>
+  <details><summary><span data-l="az">Nəsə işləmir, kimə yazım?</span><span data-l="en">Something doesn't work. Where do I report it?</span></summary><p data-l="az"><a href="https://github.com/Camalzadeh/ielts-prep/issues">GitHub-da yaz</a>: nə etdiyini və ekranda nə gördüyünü göstər.</p><p data-l="en"><a href="https://github.com/Camalzadeh/ielts-prep/issues">Report it on GitHub</a>: say what you did and what you saw on the screen.</p></details>
+</section>
+</main>
+
+<footer>
+  <p data-l="az">IELTS Prep müstəqil layihədir və IELTS, Cambridge, British Council və ya IDP ilə əlaqəli deyil. Listening və Reading testləri proqramın içində deyil, engnovate.com saytında açılır və hüquqları sahiblərinə məxsusdur.</p>
+  <p data-l="en">IELTS Prep is an independent project, not connected with IELTS, Cambridge, the British Council or IDP. The Listening and Reading tests are not part of the program; they open on engnovate.com and belong to their owners.</p>
+  <p>© 2026–2027 Humbat Jamalov · <a href="https://github.com/Camalzadeh/ielts-prep">GitHub</a> · <a href="https://github.com/Camalzadeh/ielts-prep/blob/main/LICENSE"><span data-l="az">Lisenziya</span><span data-l="en">Licence</span></a></p>
+</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, $ = function (s) { return Array.from(document.querySelectorAll(s)); };
+  var TITLE = { az: 'IELTS Prep: IELTS-ə öz kompüterində hazırlaş', en: 'IELTS Prep: prepare for IELTS on your own computer' };
+  function lang(l, save) {
+    root.lang = l; document.title = TITLE[l];
+    $('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    if (save) try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var q = new URLSearchParams(location.search).get('lang');
+  lang(q === 'en' || q === 'az' ? q : saved || 'az');
+  $('[data-set]').forEach(function (b) { b.onclick = function () { lang(b.dataset.set, true); }; });
+
+  function tab(os) {
+    ['win', 'linux'].forEach(function (k) {
+      document.getElementById('t-' + k).setAttribute('aria-selected', String(k === os));
+      document.getElementById('p-' + k).hidden = k !== os;
+    });
+  }
+  $('.tabs button').forEach(function (b) { b.onclick = function () { tab(b.id.slice(2)); }; });
+  var ua = navigator.userAgent, phone = /Android|iPhone|iPad|Mobile/i.test(ua), linux = !phone && /Linux/i.test(ua);
+  tab(linux ? 'linux' : 'win');
+  if (phone) document.getElementById('phone').hidden = false;
+  if (linux) {
+    var g = document.getElementById('get'), l = g.querySelector('[data-os=linux]');
+    g.prepend(l); l.classList.add('main'); g.querySelector('[data-os=win]').classList.remove('main');
+  }
+  // after the download starts, show what to do next
+  $('#get a').forEach(function (a) { a.addEventListener('click', function () { tab(a.dataset.os); setTimeout(function () { document.getElementById('install').scrollIntoView(); }, 900); }); });
+  var c = document.getElementById('copy');
+  c.onclick = function () { navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function () { c.textContent = '✓'; }); };
+})();
+</script>
+</body>
+</html>

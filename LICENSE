@@ -1,0 +1,35 @@
+IELTS Prep - Free Personal Use Licence
+
+Copyright (c) 2026-2027 Humbat Jamalov.
+
+In short: anyone may download and use IELTS Prep free of charge for their own study, and may pass it on
+unchanged and free of charge. It may not be sold.
+
+1. What you may do
+   a) install and use the Software free of charge, on as many of your own computers as you like, for
+      personal, non-commercial study;
+   b) share the official, unchanged installers or the link to them with others, free of charge;
+   c) read the source code and change it for your own personal use, and propose changes to the project.
+
+2. What you may not do without the copyright holder's written permission
+   a) sell, rent or lease the Software, or charge for access to it or for copies of it;
+   b) publish changed versions of it, or offer it under another name;
+   c) remove or change this licence or a copyright notice.
+
+3. Material that belongs to others
+   This licence covers only what was made for this project. It gives no rights in:
+     - bundled libraries and fonts (among them Python, FastAPI, faster-whisper, PyAV/FFmpeg, Chart.js, marked,
+       DOMPurify and the Inter font), which stay under their own licences;
+     - IELTS practice tests and audio that the Software links to or that users add themselves, and study and exam material referred to
+       in the knowledge base. They remain the property of their owners and are for personal study only.
+
+4. No connection
+   The Software is not affiliated with or endorsed by IELTS, Cambridge University Press & Assessment, the
+   British Council or IDP.
+
+5. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. Bands shown by the Software are practice
+   estimates, not official results. To the extent permitted by law, the copyright holder is not liable for any
+   damage arising from the use of the Software.
+
+"The Software" means the program, its source code, design, documentation and data files in this repository.

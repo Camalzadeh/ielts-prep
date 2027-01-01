@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /opt/ielts-prep/python/bin/python3 -I /opt/ielts-prep/launcher/launch.pyw "$@"
